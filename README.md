@@ -3,12 +3,21 @@
 X1 is planned as a local, command-driven Android assistant. It is designed for the
 low-RAM target device listed below and must not require an internet connection.
 
-## Current starter
+## Current implementation
 
-The initial Android project contains a minimal dark interface, navigation for Home,
-Files, Player, and Memory, plus a persistent Light/Mid/Full processing-mode setting.
-The Files, Player, and Memory sections are clearly marked as not implemented. The
-command field previews a request but does not execute it yet.
+The project contains a minimal dark Android app with Home, Files, Player, Memory, and
+Settings sections. It currently supports a small, explicit set of offline actions:
+open a matching installed app, open Android Settings, choose a file for another
+installed app, calculate basic arithmetic, show local date/time, create text files
+and folders in a user-selected storage tree, edit/delete local memory entries, and
+play selected audio/video using Android media APIs.
+
+The Light/Mid/Full setting is saved locally, but does not yet select different AI
+models. Natural-language understanding is intentionally limited to supported command
+patterns. Voice recognition, background tap-to-talk, screen reading/touch automation,
+multi-step planning, routines, OCR, command learning/history, and cleanup of other
+apps are not implemented. Android does not allow a regular app to force-stop other
+apps or clear their private caches.
 
 The app manifest intentionally does not request `android.permission.INTERNET`.
 There are no third-party runtime libraries. Android build tooling may need network
